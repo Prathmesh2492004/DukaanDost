@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* a handful of reusable classes so pages stay readable */
+@layer components {
+  .card { @apply bg-white border border-gray-200 rounded-xl p-5; }
+  .card-title { @apply text-base font-semibold text-gray-800 mb-3; }
+
+  .btn { @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-primary { @apply bg-brand-600 border-brand-600 text-white hover:bg-brand-700; }
+  .btn-danger { @apply text-red-600 border-red-200 hover:bg-red-50; }
+  .btn-sm { @apply px-2.5 py-1 text-xs; }
+
+  .label { @apply block text-sm font-medium text-gray-700 mb-1; }
+  .input { @apply w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-100 focus:border-brand-600; }
+  .help { @apply text-xs text-gray-500 mt-1; }
+
+  .table { @apply w-full text-sm; }
+  .table th { @apply text-left text-xs font-semibold uppercase tracking-wide text-gray-500 bg-gray-50 px-3 py-2.5 border-b border-gray-200; }
+  .table td { @apply px-3 py-2.5 border-b border-gray-100; }
+  .table tbody tr:hover td { @apply bg-gray-50; }
+  .num { @apply text-right tabular-nums whitespace-nowrap; }
+  .table th.num { @apply text-right; }
+
+  .badge { @apply inline-block px-2 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-green { @apply bg-brand-50 text-brand-700; }
+  .badge-red { @apply bg-red-50 text-red-600; }
+  .badge-orange { @apply bg-amber-50 text-amber-700; }
+  .badge-blue { @apply bg-blue-50 text-blue-700; }
+  .badge-gray { @apply bg-gray-100 text-gray-500; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
