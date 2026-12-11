@@ -1,5 +1,7 @@
 # DukaanDost
 
+[![CI](https://github.com/Prathmesh2492004/DukaanDost/actions/workflows/ci.yml/badge.svg)](https://github.com/Prathmesh2492004/DukaanDost/actions/workflows/ci.yml)
+
 **Billing, stock and udhaar (khata) management for small kirana shops, with built-in demand forecasting.**
 
 Built with **React + Tailwind CSS** on the frontend and **Node.js + Express + MySQL (Sequelize)** on the backend, with JWT login.
@@ -136,7 +138,7 @@ All alerts show up under a **bell icon with an unread count**, and the most urge
 | Forecasting | Holt's linear smoothing + weekday factors, written from scratch in JavaScript |
 | Automation | node-cron with catch-up scheduling, job run log, in-app notifications |
 | Barcode lookup | Open Food Facts API (free, no key) |
-| Testing | Jest + Supertest (58 API and unit tests, incl. a full permission test suite, run on in-memory SQLite) |
+| Testing | Jest + Supertest (58 API and unit tests, incl. a full permission test suite), run on SQLite and MySQL 8.4 in GitHub Actions CI |
 
 ---
 
@@ -202,7 +204,11 @@ Without demo data, the login page will ask you to create the owner account.
 npm test
 ```
 
-The tests use an in-memory SQLite database, so they don't touch your MySQL data.
+The tests use an in-memory SQLite database, so they don't touch your MySQL data. To run the same tests on
+real MySQL (as CI does, which also exercises the row locking used for billing), point them at an empty
+database: `TEST_DB=mysql DB_NAME=dukaandost_test npm test --prefix server` with your `DB_*` settings.
+
+CI (GitHub Actions) runs the API tests on both SQLite and MySQL 8.4 and builds the React app on every push.
 
 ### Production build
 

@@ -2,8 +2,9 @@ const { Sequelize } = require("sequelize");
 const mysql = require("mysql2/promise");
 const env = require("./env");
 
-// Tests run on an in-memory SQLite db so nobody needs MySQL just to run `npm test`
-const isTest = env.nodeEnv === "test";
+// Tests run on an in-memory SQLite db so nobody needs MySQL just to run `npm test`.
+// TEST_DB=mysql runs the same tests on real MySQL (CI does both), which also exercises row locking.
+const isTest = env.nodeEnv === "test" && process.env.TEST_DB !== "mysql";
 
 const sequelize = isTest
   ? new Sequelize({ dialect: "sqlite", storage: ":memory:", logging: false })

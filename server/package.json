@@ -11,7 +11,8 @@
   },
   "license": "MIT",
   "jest": {
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "testTimeout": 30000
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
